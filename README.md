@@ -8,19 +8,22 @@
   <a href="https://github.com/Tamircohen28"><img src="https://img.shields.io/badge/author-Tamir%20Cohen-181717?logo=github" alt="Tamir Cohen" /></a>
   <a href="https://github.com/TamirCohen28/headhunter/actions/workflows/ci.yml"><img src="https://github.com/TamirCohen28/headhunter/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
-  <a href=".claude-plugin/plugin.json"><img src="https://img.shields.io/badge/version-1.4.7-blue" alt="version 1.4.7" /></a>
+  <a href=".claude-plugin/plugin.json"><img src="https://img.shields.io/badge/version-1.5.0-blue" alt="version 1.5.0" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen" alt="Node.js ≥ 18" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/engineering/build-and-release/platform-targets.json"><img src="https://img.shields.io/badge/Claude%20Code-1.0.0-blueviolet" alt="Claude Code 1.0.0" /></a>
-  <a href="docs/engineering/build-and-release/platform-targets.json"><img src="https://img.shields.io/badge/Cursor-0.45.0-000000" alt="Cursor 0.45.0" /></a>
-  <a href="docs/engineering/build-and-release/platform-targets.json"><img src="https://img.shields.io/badge/Codex-0.40.0-412991" alt="Codex 0.40.0" /></a>
+  <a href="docs/engineering/build-and-release/platform-targets.json"><img src="https://img.shields.io/badge/Claude%20Code-2.1.220-blueviolet" alt="Claude Code 2.1.220" /></a>
+  <a href="docs/engineering/build-and-release/platform-targets.json"><img src="https://img.shields.io/badge/Cursor-3.14.7-000000" alt="Cursor 3.14.7" /></a>
+  <a href="docs/engineering/build-and-release/platform-targets.json"><img src="https://img.shields.io/badge/Codex-0.146.0-412991" alt="Codex 0.146.0" /></a>
+  <a href="docs/engineering/build-and-release/platform-targets.json"><img src="https://img.shields.io/badge/OpenCode-1.18.11-fab283" alt="OpenCode 1.18.11" /></a>
 </p>
 
 A full-lifecycle job-search assistant: pipeline CRM, interview prep, CV tailoring, job discovery, salary negotiation, network mapping, and analytics — all from your terminal.
 
-Works with **Claude Code**, **Cursor**, and **OpenAI Codex CLI**.  
+Works with the four targets this repo supports — **Claude Code**, **Cursor**,
+**OpenAI Codex CLI**, and **OpenCode** — each installable standalone straight from this
+repo. Per-target guides: [docs/user/install/](docs/user/install/README.md).  
 Requires Node.js ≥ 18. No npm dependencies.
 
 **Storage:** there is no separate database server — all CRM data lives in local JSON under `data/` (see [docs/engineering/ARCHITECTURE.md](docs/engineering/ARCHITECTURE.md) for the full architecture, pipeline, and integration model).
@@ -31,7 +34,7 @@ Requires Node.js ≥ 18. No npm dependencies.
 
 - **Node.js ≥ 18** — the only hard requirement; check with `node --version`.
 - **No `npm install`** — the core CRM runs on Node's standard library alone.
-- One of **Claude Code**, **Cursor**, or **OpenAI Codex CLI** to drive the agent workflows (optional — the scripts also run standalone).
+- One of **Claude Code** ≥ 2.0.0, **Cursor** ≥ 3.14.7, **Codex** ≥ 0.40.0, or **OpenCode** ≥ 1.16.2 to drive the agent workflows (optional — the scripts also run standalone). Version floors and how each was derived: [platform-targets.json](docs/engineering/build-and-release/platform-targets.json).
 - Optional integrations (Notion, LinkedIn, Todoist, Twilio, Google) read credentials from a local `.env`; copy `.env.example` and fill in only what you use.
 
 ---
@@ -42,17 +45,37 @@ Requires Node.js ≥ 18. No npm dependencies.
 make install   # verify Node >= 18 and print per-platform steps
 ```
 
+Every target installs standalone from this repo — no catalog required. Full per-target
+guides live in **[docs/user/install/](docs/user/install/README.md)**.
+
 ### Claude Code
-```bash
-/plugin marketplace add Tamircohen28/headhunter
-/plugin install headhunter@headhunter-marketplace
+```text
+/plugin marketplace add TamirCohen28/headhunter
+/plugin install headhunter@headhunter
 ```
+[Full guide →](docs/user/install/claude-code.md)
 
 ### Cursor
-Rules auto-load from `.cursor/rules/`. MCP servers load from `.cursor/mcp.json`. Both are included in this repo — open the repo root in Cursor and they're active immediately.
+Dashboard → Plugins → Team Marketplaces → **Add Marketplace** → *Import from Repo* → `TamirCohen28/headhunter`.
+
+Or just open the repo root: rules auto-load from `.cursor/rules/` and MCP servers from `.cursor/mcp.json`, both included.
+[Full guide →](docs/user/install/cursor.md)
 
 ### OpenAI Codex CLI
-`AGENTS.md` at the repo root is read automatically by Codex. Clone the repo and run `codex` from it.
+```bash
+codex plugin marketplace add TamirCohen28/headhunter
+codex plugin add headhunter@headhunter
+```
+`AGENTS.md` at the repo root is also read automatically — clone and run `codex` from it for the no-install path.
+[Full guide →](docs/user/install/codex.md)
+
+### OpenCode
+OpenCode has no plugin format. Clone and run `opencode` from inside — `opencode.json`
+declares the skill paths and `.opencode/agent/` carries the translated subagents.
+```bash
+git clone https://github.com/TamirCohen28/headhunter.git && cd headhunter && opencode
+```
+[Full guide →](docs/user/install/opencode.md)
 
 Refresh: `make update` · Remove: `make uninstall`
 

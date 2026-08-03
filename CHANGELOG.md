@@ -14,6 +14,64 @@ _Nothing yet. Add entries here as you land changes; they roll into the next rele
 
 ---
 
+## [1.5.0] — 2026-08-03
+
+Four supported targets — **Claude Code, Cursor, Codex, OpenCode** — each installable
+standalone from this repo, each with a version-pinned install guide.
+
+### Added
+
+- **`.claude-plugin/marketplace.json`** — this repo is now its own Claude Code
+  marketplace. `/plugin marketplace add TamirCohen28/headhunter` works with no catalog.
+- **`.agents/plugins/marketplace.json`** — the same for Codex.
+  `codex plugin marketplace add TamirCohen28/headhunter` works.
+- **OpenCode support** — `opencode.json` declares `skills.paths`, and
+  `scripts/build-opencode-agents.sh` generates the committed `.opencode/agent/` adapters
+  from `agents/*.md`. New `make opencode-agents` / `make check-opencode-agents` targets;
+  the drift check runs in `make agent:check` and in CI.
+- **`docs/user/install/`** — an index plus a per-target guide (Claude Code, Cursor,
+  Codex, OpenCode), each with a validated-against / minimum-supported header and its own
+  troubleshooting table.
+- `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, and
+  `opencode.json` added to the JSON manifest validation set in `scripts/agent-check.sh`.
+
+### Fixed
+
+- **The documented Claude Code install never worked.** README told users to run
+  `/plugin install headhunter@headhunter-marketplace`, but no marketplace manifest
+  existed — `claude plugin marketplace add` failed with *"Marketplace file not found"*.
+  Verified against Claude Code 2.1.220; fixed by adding the manifest and correcting the
+  command.
+- **Codex could not register this repo either** — *"marketplace root does not contain a
+  supported manifest"*. Codex resolves `.agents/plugins/marketplace.json`, not
+  `.codex-plugin/marketplace.json`.
+- **CI manifest/tag alignment was a chicken-and-egg race** — the tag for a proposed bump
+  cannot exist at PR time, and a merged bump lands on `main` before `release.yml` can tag
+  it, so every version-bumping PR failed. Now `--manifests-only` on `pull_request` and
+  `--allow-pending-release` on `push`. Moving a version backwards still fails.
+
+### Changed
+
+- `platform-targets.json` migrated `schema_version` 1 → 2 with a `supported_targets`
+  array; `check-platform-targets.sh` is data-driven off it, so adding a target
+  automatically requires its README badge and version fields.
+- **Corrected two invented version floors.** Claude Code was pinned at `1.0.0`, a
+  placeholder never validated against anything (now 2.0.0, validated on 2.1.220). Cursor
+  was pinned at `0.45.0`, which predates Cursor's plugin system entirely (now 3.14.7).
+  `engines.claude-code` in the plugin manifest updated to match.
+- README badge row now carries all four targets at their validated versions, and the
+  install section gives a working standalone command per target.
+
+### Known gaps on OpenCode
+
+Recorded under `targets.opencode.capability_gaps` in `platform-targets.json` and
+documented in [docs/user/install/opencode.md](docs/user/install/opencode.md): no hooks,
+no slash commands, no marketplace, `.mcp.json` is not read, **no `websearch` tool** (so
+`job-discoverer`, `topic-researcher`, and `network-researcher` degrade to `webfetch`),
+and agent `tools` is an enable/disable overlay rather than a whitelist.
+
+---
+
 ## [1.4.7] — 2026-06-13
 
 ### Changed

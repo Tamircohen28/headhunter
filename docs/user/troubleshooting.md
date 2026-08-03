@@ -123,4 +123,4 @@ node scripts/restore.js data/backups/headhunter-backup-<ts>.json --confirm   # r
 
 Open an issue: [github.com/TamirCohen28/headhunter/issues](https://github.com/TamirCohen28/headhunter/issues)
 
-Include: Node.js version, AI host (Claude Code / Cursor / Codex), the command you ran, and the full error output.
+Include: Node.js version, AI host (Claude Code / Cursor / Codex / OpenCode), the command you ran, and the full error output.

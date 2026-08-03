@@ -1,28 +1,127 @@
 {
-  "schema_version": 1,
-  "last_reviewed": "2026-07-10",
-  "reviewed_by_skill": "tamirs-superpowers@1.6.1",
+  "schema_version": 2,
+  "last_reviewed": "2026-08-03",
+  "reviewed_by_skill": "tamirs-superpowers@1.12.0",
+  "supported_targets": [
+    "claude_code",
+    "cursor",
+    "codex",
+    "opencode"
+  ],
   "targets": {
     "claude_code": {
-      "supported_min": "1.0.0",
-      "validated_against": "1.0.0",
-      "latest_known": "1.0.0",
-      "doc_urls": ["https://code.claude.com/docs"],
-      "features_adopted": ["plugin-marketplace", "hooks"]
+      "supported_min": "2.0.0",
+      "supported_min_source": "the .claude-plugin/plugin.json manifest format this repo ships has been stable since 2.0.0; the previous 1.0.0 floor was a placeholder, never validated",
+      "validated_against": "2.1.220",
+      "latest_known": "2.1.220",
+      "verified_on": "2026-08-03",
+      "verification_method": "claude --version on the maintainer machine; latest from registry.npmjs.org/@anthropic-ai/claude-code; standalone install verified with `claude plugin marketplace add` against this repo root",
+      "install_doc": "docs/user/install/claude-code.md",
+      "doc_urls": [
+        "https://code.claude.com/docs/en/plugins-reference",
+        "https://code.claude.com/docs/en/plugin-marketplaces",
+        "https://code.claude.com/docs/en/skills"
+      ],
+      "features_adopted": [
+        "plugin-marketplace",
+        "hooks",
+        "mcp-servers",
+        "subagents",
+        "slash-commands"
+      ],
+      "capabilities": [
+        "skills",
+        "agents",
+        "commands",
+        "hooks",
+        "mcp",
+        "marketplace"
+      ]
     },
     "cursor": {
-      "supported_min": "0.45.0",
-      "validated_against": "0.45.0",
-      "latest_known": "0.45.0",
-      "doc_urls": ["https://cursor.com/docs"],
-      "features_adopted": ["rules-mdc", "mcp"]
+      "supported_min": "3.14.7",
+      "supported_min_source": "Cursor documents no minimum version for plugins; the floor is the version actually validated rather than guessed. The previous 0.45.0 floor predates Cursor's plugin system entirely",
+      "validated_against": "3.14.7",
+      "latest_known": "3.14.7",
+      "verified_on": "2026-08-03",
+      "verification_method": "cursor --version on the maintainer machine",
+      "install_doc": "docs/user/install/cursor.md",
+      "doc_urls": [
+        "https://cursor.com/docs/plugins",
+        "https://cursor.com/docs/context/rules"
+      ],
+      "features_adopted": [
+        "cursor-plugin-manifest",
+        "mdc-rules",
+        "agents-md",
+        "plugin-mcp"
+      ],
+      "capabilities": [
+        "skills",
+        "rules",
+        "mcp",
+        "marketplace"
+      ]
     },
     "codex": {
       "supported_min": "0.40.0",
-      "validated_against": "0.40.0",
-      "latest_known": "0.40.0",
-      "doc_urls": ["https://developers.openai.com/codex"],
-      "features_adopted": ["agents-md", "plugin-hooks"]
+      "supported_min_source": "earliest release this repo has claimed AGENTS.md + .codex-plugin manifest support for",
+      "validated_against": "0.146.0",
+      "latest_known": "0.146.0",
+      "verified_on": "2026-08-03",
+      "verification_method": "codex --version on the maintainer machine; standalone install verified with `codex plugin marketplace add` against this repo root",
+      "install_doc": "docs/user/install/codex.md",
+      "doc_urls": [
+        "https://developers.openai.com/codex/guides/agents-md",
+        "https://developers.openai.com/codex/config-basic"
+      ],
+      "features_adopted": [
+        "codex-plugin-manifest",
+        "agents-md",
+        "plugin-marketplace",
+        "plugin-hooks"
+      ],
+      "capabilities": [
+        "skills",
+        "commands",
+        "hooks",
+        "mcp",
+        "marketplace"
+      ]
+    },
+    "opencode": {
+      "supported_min": "1.16.2",
+      "supported_min_source": "oldest version on which `skills.paths` discovery of this repo's skills was verified with `opencode debug skill`",
+      "validated_against": "1.18.11",
+      "latest_known": "1.18.11",
+      "verified_on": "2026-08-03",
+      "verification_method": "opencode --version on the maintainer machine; latest from registry.npmjs.org/opencode-ai; all 16 skills confirmed with `opencode debug skill` and the 14 generated agent adapters confirmed with `opencode debug agent`",
+      "install_doc": "docs/user/install/opencode.md",
+      "doc_urls": [
+        "https://opencode.ai/docs/skills/",
+        "https://opencode.ai/docs/agents/",
+        "https://opencode.ai/docs/mcp-servers/",
+        "https://opencode.ai/config.json"
+      ],
+      "features_adopted": [
+        "native-skill-discovery",
+        "skills-paths-config",
+        "project-agent-directory"
+      ],
+      "capabilities": [
+        "skills",
+        "agents",
+        "mcp"
+      ],
+      "capability_gaps": {
+        "marketplace": "No plugin marketplace and no plugin manifest — install is by clone plus `skills.paths`, or a symlink into the OpenCode skills directory.",
+        "hooks": "No hooks.json equivalent. Lifecycle automation is JS/TS plugin modules only, so `hooks/hooks.json` does not apply.",
+        "slash_commands": "`commands/*.md` are not exposed as `/headhunter:apply`-style slash commands; skills are model-invoked instead.",
+        "mcp_autowiring": "`.mcp.json` is not read; the Notion MCP server must be declared by hand under `mcp` in opencode.json.",
+        "agent_frontmatter": "Claude agent frontmatter is incompatible — `tools` must be an object of tool->bool and `model` must be provider-prefixed. `scripts/build-opencode-agents.sh` generates the committed `.opencode/agent/` adapters.",
+        "agent_tool_whitelist": "OpenCode's agent `tools` object is an enable/disable overlay on the default toolset, not a whitelist. Adapters enable each agent's declared tools but cannot restrict it to only those, so OpenCode agents see more tools than their Claude Code counterparts.",
+        "web_search": "OpenCode exposes no `websearch` tool (verified via `opencode debug agent`); agents that lean on web search — job-discoverer, topic-researcher, network-researcher — degrade to `webfetch` on explicit URLs."
+      }
     }
   }
 }

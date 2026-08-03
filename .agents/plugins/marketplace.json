@@ -1,0 +1,26 @@
+{
+  "name": "headhunter",
+  "owner": {
+    "name": "TamirCohen28"
+  },
+  "interface": {
+    "displayName": "HeadHunter"
+  },
+  "plugins": [
+    {
+      "name": "headhunter",
+      "description": "Job search CRM with pipeline, interviews, tasks, and Gmail/Calendar/Notion/Todoist integrations.",
+      "version": "1.5.0",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/TamirCohen28/headhunter.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
