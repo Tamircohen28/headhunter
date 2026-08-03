@@ -7,6 +7,7 @@ HeadHunter is a terminal-native job-search co-pilot. These docs explain what it 
 | I want to… | Doc |
 |------------|-----|
 | Install and run for the first time | [quick-start.md](quick-start.md) |
+| Install on a specific host (Claude Code, Cursor, Codex, OpenCode) | [install/](install/README.md) |
 | Understand the core concepts | [concepts.md](concepts.md) |
 | Fix something that's broken | [troubleshooting.md](troubleshooting.md) |
 

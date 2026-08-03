@@ -1,7 +1,8 @@
 .PHONY: install update uninstall test lint clean seed \
 	agent\:check agent-polish-gate repo-standards-gate assert-contract \
 	check-agent-drift check-feature-equivalence check-platform-targets \
-	platform-targets-sync platform-targets-assert
+	platform-targets-sync platform-targets-assert \
+	opencode-agents check-opencode-agents
 
 install:
 	bash scripts/install.sh
@@ -38,8 +39,17 @@ platform-targets-sync:
 platform-targets-assert:
 	bash scripts/check-platform-targets.sh . --assert-current
 
-agent\:check: check-agent-drift check-feature-equivalence check-platform-targets
+# Regenerate the OpenCode agent adapters from agents/*.md. The output is
+# committed so an OpenCode user installing from a clone needs no build step.
+opencode-agents:
+	bash scripts/build-opencode-agents.sh .
+
+check-opencode-agents:
+	bash scripts/build-opencode-agents.sh . --check
+
+agent\:check: check-agent-drift check-feature-equivalence check-platform-targets check-opencode-agents
 	bash scripts/agent-check.sh
+	bash scripts/check-manifest-version-alignment.sh . --manifests-only
 
 agent-polish-gate: platform-targets-sync platform-targets-assert agent\:check
 

@@ -1,0 +1,18 @@
+{
+  "name": "headhunter",
+  "owner": {
+    "name": "Tamir Cohen",
+    "github": "TamirCohen28",
+    "url": "https://github.com/TamirCohen28"
+  },
+  "metadata": {
+    "description": "Standalone marketplace for the HeadHunter plugin. Lets Claude Code install straight from this repo without the tamirs-plugins catalog."
+  },
+  "plugins": [
+    {
+      "name": "headhunter",
+      "source": "./",
+      "description": "Job search CRM with pipeline, interviews, tasks, and Gmail/Calendar/Notion/Todoist integrations."
+    }
+  ]
+}

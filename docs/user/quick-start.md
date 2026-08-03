@@ -7,21 +7,30 @@ Get HeadHunter running in about 5 minutes.
 ## Prerequisites
 
 - Node.js ≥ 18 (`node --version`)
-- One of: Claude Code ≥ 1.0, Cursor, or OpenAI Codex CLI
+- One of: Claude Code ≥ 2.0.0, Cursor ≥ 3.14.7, Codex ≥ 0.40.0, or OpenCode ≥ 1.16.2
 
 ---
 
 ## Step 1 — Install
 
 **Claude Code**
-```bash
-/plugin marketplace add /path/to/headhunter
-/plugin install headhunter@headhunter-marketplace
+```text
+/plugin marketplace add TamirCohen28/headhunter
+/plugin install headhunter@headhunter
 ```
 
 **Cursor** — open the repo root in Cursor. Rules auto-load from `.cursor/rules/` and MCP servers load from `.cursor/mcp.json`. No install step.
 
-**OpenAI Codex CLI** — clone the repo and run `codex` from it. `AGENTS.md` is read automatically.
+**OpenAI Codex CLI**
+```bash
+codex plugin marketplace add TamirCohen28/headhunter
+codex plugin add headhunter@headhunter
+```
+
+**OpenCode** — clone the repo and run `opencode` from inside it. `opencode.json` declares the skill paths; there is no install step and no plugin format.
+
+Detailed per-target guides, including version floors and troubleshooting:
+[install/](install/README.md).
 
 ---
 
