@@ -67,8 +67,8 @@ fi
 if [[ "$MANIFESTS_ONLY" != true ]]; then
   # Latest release tag, if any (vX.Y.Z convention). A repo with no tags yet
   # hasn't cut a first release — nothing to drift from.
-  LATEST_TAG_VER=$(cd "$ROOT" && git tag -l 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null \
-    | sed 's/^v//' | sort -t. -k1,1n -k2,2n -k3,3n | tail -1 || true)
+  LATEST_TAG_VER=$(git -C "$ROOT" tag -l 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null \
+    | sed 's/^v//' | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)
 
   if [[ -n "$LATEST_TAG_VER" && "$LATEST_TAG_VER" != "$MANIFEST_VERSION" ]]; then
     # Which way does the drift point? Sorting both and taking the tail gives the
