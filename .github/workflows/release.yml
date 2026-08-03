@@ -27,26 +27,27 @@ jobs:
       - name: Run tests before tagging
         run: bash scripts/test.sh
 
-      - name: Bump version in plugin.json
+      # The manifest version is bumped in the PR that ships the change, not here.
+      # This job tags what is already on main. It never rewrites manifests: the
+      # old `jq '.version = $v'` full rewrite reformatted the whole file, and the
+      # resulting commit push was rejected by branch protection on main.
+      - name: Verify manifest versions match the requested release
         run: |
-          jq --arg v "${{ github.event.inputs.version }}" '.version = $v' \
-            .claude-plugin/plugin.json > /tmp/plugin.json
-          mv /tmp/plugin.json .claude-plugin/plugin.json
-
-      - name: Commit version bump
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .claude-plugin/plugin.json
-          if git diff --cached --quiet; then
-            echo "No manifest changes (already at ${{ github.event.inputs.version }}) — skipping commit"
-          else
-            git commit -m "chore(release): bump version to ${{ github.event.inputs.version }}"
-            git push
-          fi
+          V="${{ github.event.inputs.version }}"
+          for m in .claude-plugin/plugin.json .codex-plugin/plugin.json .cursor-plugin/plugin.json; do
+            [ -f "$m" ] || continue
+            ACTUAL=$(jq -r '.version' "$m")
+            if [ "$ACTUAL" != "$V" ]; then
+              echo "::error::$m is at $ACTUAL but the release asks for $V. Bump the manifests in a PR and merge it first — this job only tags what is already on main."
+              exit 1
+            fi
+            echo "$m: $ACTUAL"
+          done
 
       - name: Create and push tag
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git tag "v${{ github.event.inputs.version }}"
           git push origin "v${{ github.event.inputs.version }}"
 
