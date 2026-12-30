@@ -14,6 +14,23 @@ _Nothing yet. Add entries here as you land changes; they roll into the next rele
 
 ---
 
+## [1.5.1] — 2026-12-30
+
+### Fixed
+
+- **Claude app marketplace** — `hooks/hooks.json` now uses only `type`, `command` and
+  `matcher`. It no longer sets `continueOnBlock`, which is not in Claude's hook reference,
+  or `args`. The Claude app refuses a plugin whose hooks have a field it does not know, so
+  this is the likely reason HeadHunter was missing from the list there. The hooks run the
+  same scripts.
+
+### Removed
+
+- **`plugin.json`** — the `peerDependencies` and `requiredEnvVars` fields, which Claude Code
+  ignores.
+
+---
+
 ## [1.5.0] — 2026-08-03
 
 Four supported targets — **Claude Code, Cursor, Codex, OpenCode** — each installable

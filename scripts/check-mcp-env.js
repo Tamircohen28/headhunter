@@ -2,7 +2,7 @@
 // SessionStart hook: checks for missing optional env vars and surfaces
 // step-by-step setup instructions for any that are absent.
 // Silent no-op when all vars for a group are set.
-// Never blocks session start (run with continueOnBlock: true).
+// Never blocks session start (always exits 0).
 
 const GROUPS = [
   {

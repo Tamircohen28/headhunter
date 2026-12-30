@@ -6,8 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/protect-data.js"]
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/protect-data.js\""
           }
         ]
       }
@@ -18,8 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/session-briefing.js"]
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/session-briefing.js\""
           }
         ]
       },
@@ -28,9 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/check-mcp-env.js"],
-            "continueOnBlock": true
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/check-mcp-env.js\""
           }
         ]
       }
@@ -41,15 +37,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/validate-data.js"],
-            "continueOnBlock": true
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/validate-data.js\""
           },
           {
             "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/post-research-hook.js"],
-            "continueOnBlock": true
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/post-research-hook.js\""
           }
         ]
       }
@@ -60,9 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/backup.js"],
-            "continueOnBlock": true
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/backup.js\""
           }
         ]
       }
