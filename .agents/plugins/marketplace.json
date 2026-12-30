@@ -10,7 +10,7 @@
     {
       "name": "headhunter",
       "description": "Job search CRM with pipeline, interviews, tasks, and Gmail/Calendar/Notion/Todoist integrations.",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "source": {
         "source": "url",
         "url": "https://github.com/TamirCohen28/headhunter.git",
